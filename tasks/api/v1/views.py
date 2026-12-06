@@ -2,6 +2,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.filters import SearchFilter
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import OrderingFilter
 
 from tasks.models import Task
 from .serializers import TaskSerializer
@@ -14,9 +15,11 @@ class TaskViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated]
     pagination_class = TaskPagination
 
-    filter_backends = [SearchFilter,DjangoFilterBackend]
+    filter_backends = [SearchFilter, DjangoFilterBackend, OrderingFilter]
     search_fields = ['title', 'description']
     filterset_fields = ['is_done']
+    ordering_fields = ['created_at']
+    ordering = ['-created_at']
     
 
     def get_queryset(self):
