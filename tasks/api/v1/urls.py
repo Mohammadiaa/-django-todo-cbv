@@ -1,9 +1,9 @@
-from django.urls import path,include
-from .views import ApiTaskListView,ApiTaskDetailView
+from rest_framework.routers import DefaultRouter
+from .views import TaskViewSet
 
 app_name = "api_v1"
 
-urlpatterns = [
-    path("",ApiTaskListView.as_view(), name="task_list"),
-    path("<int:pk>/", ApiTaskDetailView.as_view(), name="task_detail"),
-]
+router = DefaultRouter()
+router.register("", TaskViewSet, basename="task")
+
+urlpatterns = router.urls
