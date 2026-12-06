@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "tasks",
     'django.contrib.humanize',
     "rest_framework",
+    'django_filters',
 ]
 
 MIDDLEWARE = [
