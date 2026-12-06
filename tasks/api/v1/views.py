@@ -1,5 +1,6 @@
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.filters import SearchFilter
 
 from tasks.models import Task
 from .serializers import TaskSerializer
@@ -11,14 +12,12 @@ class TaskViewSet(ModelViewSet):
     serializer_class = TaskSerializer
     permission_classes = [IsAuthenticated]
     pagination_class = TaskPagination
+    filter_backends = [SearchFilter]
+    search_fields = ['title', 'description']
     
 
-    # def get_queryset(self):
-    #     return Task.objects.filter(user=self.request.user)
     def get_queryset(self):
-        queryset = Task.objects.filter(user=self.request.user)
-        print("Total tasks:", queryset.count())
-        return queryset
+        return Task.objects.filter(user=self.request.user)
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
